@@ -84,7 +84,7 @@ $this->params['meta_keywords'] = 'fisioterapia, terapia, reabilitação, massage
                     <?= Html::endForm() ?>
                 <?php endif; ?>
                 <a href="#" class="btn btn-primary rounded-pill text-white py-2 px-4 flex-wrap flex-sm-shrink-0">Marcar Consulta</a>
-
+                <a href="<?= Url::to(['/prestador/index']) ?>" class="nav-item nav-link">Prestadores</a>
             </div>
         </nav>
 
