@@ -25,6 +25,11 @@ class UserController extends Controller
                     [
                         'allow' => true,
                         'roles' => ['@'],
+                        'matchCallback' => function ($rule, $action) {
+                            $user = Yii::$app->user->identity;
+                            // Garante que apenas o Admin pode aceder a esta gestão no backend
+                            return $user !== null && $user->perfilUtilizador?->cargo === PerfilUtilizador::CARGO_ADMIN;
+                        },
                     ],
                 ],
             ],
