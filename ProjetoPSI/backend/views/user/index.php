@@ -23,8 +23,11 @@ $this->params['breadcrumbs'][] = $this->title;
                 'label' => 'Nome Completo',
             ],
             [
-                'attribute' => 'perfilUtilizador.tipo',
-                'label' => 'Tipo',
+                    'attribute' => 'perfilUtilizador.cargo',
+                    'label' => 'Cargo',
+                    'value' => static function ($model) {
+                        return $model->perfilUtilizador->cargo ?? '(sem cargo)';
+                    },
             ],
 
             [

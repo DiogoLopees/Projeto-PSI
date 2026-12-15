@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = 'Editar';
 
         <?= $form->field($perfil, 'nome')->textInput(['maxlength' => true, 'name' => 'PerfilUtilizador[nome]']) ?>
 
-        <?= $form->field($perfil, 'tipo')->textInput(['maxlength' => true, 'name' => 'PerfilUtilizador[tipo]']) ?>
+        <?= $form->field($perfil, 'cargo')->textInput(['maxlength' => true, 'name' => 'PerfilUtilizador[cargo]']) ?>
 
         <?= $form->field($model, 'new_password')->passwordInput([
             'placeholder' => 'Deixe em branco se não quiser alterar a password'
