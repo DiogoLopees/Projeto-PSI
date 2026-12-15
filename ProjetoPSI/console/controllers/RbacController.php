@@ -81,9 +81,9 @@ class RbacController extends Controller
         $cancelarAgendamento->description = 'Cancelar ou Remarcar Sessão';
         $auth->add($cancelarAgendamento);
 
-        $visualizarMapaGlobalMarcações = $auth->createPermission('visualizarMapaGlobalMarcações');
-        $visualizarMapaGlobalMarcações->description = 'Visualizar Mapa Global de Marcações';
-        $auth->add($visualizarMapaGlobalMarcações);
+        $visualizarMapaGlobalMarcacoes = $auth->createPermission('visualizarMapaGlobalMarcações');
+        $visualizarMapaGlobalMarcacoes->description = 'Visualizar Mapa Global de Marcações';
+        $auth->add($visualizarMapaGlobalMarcacoes);
 
         // Permissões Clínicas
         $registarNotaClinica = $auth->createPermission('registarNotaClinica');
@@ -144,7 +144,7 @@ class RbacController extends Controller
 
         $auth->addChild($representanteHospital, $gerirProfissionaisHospital);
         $auth->addChild($representanteHospital, $gerirRecursosHospital);
-        $auth->addChild($representanteHospital, $visualizarMapaGlobalMarcações);
+        $auth->addChild($representanteHospital, $visualizarMapaGlobalMarcacoes);
         $auth->addChild($representanteHospital, $visualizarRelatoriosDesempenho);
         $auth->addChild($representanteHospital, $atualizarDadosPessoais);
 
