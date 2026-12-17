@@ -65,7 +65,6 @@ class SignupForm extends Model
             return null;
         }
 
-        $transaction = Yii::$app->db->beginTransaction();
         try {
             $user = new User();
             $user->username = $this->username;
@@ -75,24 +74,15 @@ class SignupForm extends Model
             $user->generateEmailVerificationToken();
 
             if (!$user->save()) {
-                $transaction->rollBack();
                 return null;
             }
 
-            $perfil = new PerfilUtilizador();
-            $perfil->id_user = $user->id;
-            $perfil->nome = $this->username;
-            $perfil->cargo = PerfilUtilizador::CARGO_CLIENTE;
+            $auth = Yii::$app->authManager;
+            $pacienteRole = $auth->getRole(User::ROLE_PACIENTE);
+            $auth->assign($pacienteRole, $user->id);
 
-            if (!$perfil->save()) {
-                $transaction->rollBack();
-                return null;
-            }
-
-            $transaction->commit();
             return $this->sendEmail($mailer, $user, $supportEmail, $appName);
         } catch (\Throwable $e) {
-            $transaction->rollBack();
             throw $e;
         }
     }

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace backend\controllers;
 
 use common\models\LoginForm;
-use common\models\PerfilUtilizador;
+use common\models\User;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -20,9 +20,9 @@ class SiteController extends Controller
 {
     private function isAdmin(): bool
     {
-        $user = Yii::$app->user->identity;
-
-        return $user !== null && $user->perfilUtilizador?->cargo === PerfilUtilizador::CARGO_ADMIN;
+        //$user = Yii::$app->user;
+        //$isAdmin = $user->can(User::ROLE_SYSADMIN);
+        return Yii::$app->user->can(User::ROLE_SYSADMIN);
     }
 
     /**

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace backend\controllers;
 
+use backend\models\UserSearch;
 use Yii;
 use common\models\User;
 use common\models\PerfilUtilizador;
@@ -24,12 +25,7 @@ class UserController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
-                        'matchCallback' => function ($rule, $action) {
-                            $user = Yii::$app->user->identity;
-                            // Garante que apenas o Admin pode aceder a esta gestão no backend
-                            return $user !== null && $user->perfilUtilizador?->cargo === PerfilUtilizador::CARGO_ADMIN;
-                        },
+                        'roles' => [User::ROLE_SYSADMIN],
                     ],
                 ],
             ],
@@ -44,42 +40,61 @@ class UserController extends Controller
 
     public function actionIndex(): string
     {
-        $dataProvider = new ActiveDataProvider([
-            'query' => User::find()->where(['<>', 'status', User::STATUS_DELETED]),
-        ]);
+        $searchModel = new UserSearch();
+        $dataProvider = $searchModel->search($this->request->queryParams);
 
         return $this->render('index', [
+            'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+        ]);
+    }
+
+    public function actionView(int $id)
+    {
+        return $this->render('view', [
+            'model' => $this->findModel($id),
         ]);
     }
 
     public function actionUpdate(int $id): string|Response
     {
         $model = $this->findModel($id);
-        $perfil = $model->perfilUtilizador ?? new PerfilUtilizador(['id_user' => $model->id]);
 
         $postData = Yii::$app->request->post();
 
-        if ($model->load($postData) && $perfil->load($postData)) {
+        if ($model->load($postData)) {
             if (!empty($model->new_password)) {
                 $model->setPassword($model->new_password);
                 $model->generateAuthKey();
             }
 
             $isValid = $model->validate();
-            $isValid = $perfil->validate() && $isValid;
 
             if ($isValid) {
                 $model->save(false);
-                $perfil->id_user = $model->id;
-                $perfil->save(false);
                 return $this->redirect(['index']);
             }
         }
 
         return $this->render('update', [
             'model' => $model,
-            'perfil' => $perfil,
+        ]);
+    }
+
+    public function actionCreate()
+    {
+        $model = new User();
+
+        if ($this->request->isPost) {
+            if ($model->load($this->request->post()) && $model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
+        } else {
+            $model->loadDefaultValues();
+        }
+
+        return $this->render('create', [
+            'model' => $model,
         ]);
     }
 

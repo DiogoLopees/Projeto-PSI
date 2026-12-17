@@ -9,12 +9,18 @@ use yii\base\NotSupportedException;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
+use common\models\AuthAssignment;
 
 class User extends ActiveRecord implements IdentityInterface
 {
     public const STATUS_DELETED = 0;
     public const STATUS_INACTIVE = 9;
     public const STATUS_ACTIVE = 10;
+
+    public const ROLE_PACIENTE = 'paciente';
+    public const ROLE_PROFISSIONAL = 'profissional';
+    public const ROLE_REPSRESENTATE_HOSPITAL = 'representanteHospital';
+    public const ROLE_SYSADMIN = 'sysAdmin';
 
     public $new_password;
 
@@ -56,10 +62,6 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * Relação 1 para 1 com a tabela perfil_utilizador
      */
-    public function getPerfilUtilizador()
-    {
-        return $this->hasOne(PerfilUtilizador::class, ['id_user' => 'id']);
-    }
 
     public static function findIdentity($id): User|null
     {
@@ -152,4 +154,11 @@ class User extends ActiveRecord implements IdentityInterface
     {
         $this->password_reset_token = null;
     }
+
+    public function getAuthAssignments()
+    {
+        return $this->hasMany(AuthAssignment::class, ['user_id' => 'id']);
+    }
+
+
 }
